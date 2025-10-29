@@ -1,0 +1,18 @@
+import { type NextRequest, NextResponse } from "next/server"
+import { removeAuthCookie } from "@/lib/auth"
+import type { ApiResponse } from "@/lib/types"
+
+export async function POST(request: NextRequest) {
+  try {
+    const response = NextResponse.json(
+      { success: true, data: { message: "Logged out successfully" } } as ApiResponse<any>,
+      { status: 200 },
+    )
+
+    await removeAuthCookie()
+    return response
+  } catch (error) {
+    console.error("Logout error:", error)
+    return NextResponse.json({ success: false, error: "Internal server error" } as ApiResponse<null>, { status: 500 })
+  }
+}
